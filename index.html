@@ -28,7 +28,8 @@ input,select,textarea{background:#101a2d;color:white;border:1px solid #35445f}bu
 <section id="class" class="hidden">
 <div class="row"><div class="grow"><h2 id="classTitle"></h2><span id="identity" class="muted"></span></div><button id="leave" class="danger">خروج از کلاس</button></div>
 <div class="card"><h3>حاضران</h3><div id="roster"></div></div>
-<div class="card"><h3>صدا و اشتراک صفحه</h3><div class="row"><button id="mic" class="secondary">فعال‌کردن میکروفون</button><button id="screen">اشتراک صفحه (فقط مدیر)</button></div><div id="mediaStatus" class="muted">برای تماس، اجازه میکروفون یا اشتراک صفحه را از مرورگر بده.</div><div id="mediaGrid" class="media-grid"></div></div>\n<div class="card"><h3>گفت‌وگو</h3><div id="chat" class="chat"></div><div class="row"><input id="message" placeholder="پیام خود را بنویسید"><button id="send">ارسال</button></div></div>
+<div class="card"><h3>صدا و اشتراک صفحه</h3><div class="row"><button id="mic" class="secondary">فعال‌کردن میکروفون</button><button id="screen">اشتراک صفحه (فقط مدیر)</button></div><div id="mediaStatus" class="muted">برای تماس، اجازه میکروفون یا اشتراک صفحه را از مرورگر بده.</div><div id="mediaGrid" class="media-grid"></div></div>
+<div class="card"><h3>گفت‌وگو</h3><div id="chat" class="chat"></div><div class="row"><input id="message" placeholder="پیام خود را بنویسید"><button id="send">ارسال</button></div></div>
 <div class="card"><h3>وایت‌برد</h3><canvas id="board" width="1200" height="600"></canvas><div class="row"><button id="clear" class="secondary">پاک‌کردن تخته (مدیر)</button></div></div>
 </section>
 <p id="status" class="muted" role="status"></p>
@@ -99,7 +100,8 @@ $("screen").onclick=async()=>{try{
  addLocalPreview();
  }catch(e){$("mediaStatus").textContent=e.message||"اشتراک صفحه انجام نشد."}
 };
-\nconst canvas=$("board"),ctx=canvas.getContext("2d");function clearBoard(){ctx.clearRect(0,0,canvas.width,canvas.height)}
+
+const canvas=$("board"),ctx=canvas.getContext("2d");function clearBoard(){ctx.clearRect(0,0,canvas.width,canvas.height)}
 function draw(e){if(e.event_type==="clear"){clearBoard();return}const pts=e.payload?.points;if(!Array.isArray(pts))return;ctx.strokeStyle=e.payload.erase?"white":"#172033";ctx.lineWidth=4;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x*1200,p.y*600):ctx.moveTo(p.x*1200,p.y*600));ctx.stroke()}
 async function loadBoard(){clearBoard();const q=await sb.from("whiteboard_events").select("*").eq("room_id",room.id).order("created_at").limit(300);(q.data||[]).forEach(draw)}
 canvas.onpointerdown=e=>{drawing=true;last=e;canvas.setPointerCapture(e.pointerId)};
