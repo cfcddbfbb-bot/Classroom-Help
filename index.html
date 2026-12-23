@@ -11,7 +11,7 @@ main{max-width:1000px;margin:auto;padding:20px}.card{background:#111c30;border:1
 input,select,textarea,button{font:inherit;border-radius:10px;padding:11px;width:100%;margin:5px 0}
 input,select,textarea{background:#101a2d;color:white;border:1px solid #35445f}button{border:0;background:#6d5dfc;color:white;cursor:pointer}button.secondary{background:#26344f}button.danger{background:#b4233b}
 .hidden{display:none!important}.muted{color:#a9b5ca;font-size:12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row button{width:auto}.room,.person,.message{padding:10px;border:1px solid #30415e;border-radius:10px;margin:7px 0}.room{display:flex;justify-content:space-between;align-items:center;gap:10px}.room button{width:auto}.chat{height:320px;overflow:auto;background:#091322;border-radius:12px;padding:10px}.message b{color:#a99fff}canvas{width:100%;height:330px;background:#fff;border-radius:10px;touch-action:none}
-</style>
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.media-tile{background:#091322;border:1px solid #30415e;border-radius:12px;padding:8px}.media-tile video{width:100%;max-height:260px;background:#000;border-radius:8px}.media-tile small{display:block;color:#a9b5ca;margin:4px}</style>
 </head>
 <body><main>
 <h1>✦ کلاس رفع اشکال آنلاین</h1><p class="muted">سامانه مستقل کلاس مجازی · گفت‌وگو · وایت‌برد</p>
@@ -28,7 +28,7 @@ input,select,textarea{background:#101a2d;color:white;border:1px solid #35445f}bu
 <section id="class" class="hidden">
 <div class="row"><div class="grow"><h2 id="classTitle"></h2><span id="identity" class="muted"></span></div><button id="leave" class="danger">خروج از کلاس</button></div>
 <div class="card"><h3>حاضران</h3><div id="roster"></div></div>
-<div class="card"><h3>گفت‌وگو</h3><div id="chat" class="chat"></div><div class="row"><input id="message" placeholder="پیام خود را بنویسید"><button id="send">ارسال</button></div></div>
+<div class="card"><h3>صدا و اشتراک صفحه</h3><div class="row"><button id="mic" class="secondary">فعال‌کردن میکروفون</button><button id="screen">اشتراک صفحه (فقط مدیر)</button></div><div id="mediaStatus" class="muted">برای تماس، اجازه میکروفون یا اشتراک صفحه را از مرورگر بده.</div><div id="mediaGrid" class="media-grid"></div></div>\n<div class="card"><h3>گفت‌وگو</h3><div id="chat" class="chat"></div><div class="row"><input id="message" placeholder="پیام خود را بنویسید"><button id="send">ارسال</button></div></div>
 <div class="card"><h3>وایت‌برد</h3><canvas id="board" width="1200" height="600"></canvas><div class="row"><button id="clear" class="secondary">پاک‌کردن تخته (مدیر)</button></div></div>
 </section>
 <p id="status" class="muted" role="status"></p>
@@ -58,15 +58,55 @@ async function roster(){const q=await sb.from("class_attendance").select("displa
 async function loadChat(){const q=await sb.from("class_messages").select("*").eq("room_id",room.id).order("created_at").limit(100);$("chat").innerHTML="";(q.data||[]).forEach(addMessage)}
 function addMessage(m){const d=document.createElement("div");d.className="message";const b=document.createElement("b");b.textContent=m.display_name||"کاربر";d.append(b,document.createTextNode(": "+m.body));$("chat").append(d);$("chat").scrollTop=$("chat").scrollHeight}
 $("send").onclick=async()=>{const body=$("message").value.trim();if(!body)return;const q=await sb.from("class_messages").insert({room_id:room.id,user_id:user.id,display_name:name,body});if(q.error)say(q.error.message);else $("message").value=""};
-function subscribe(){channel=sb.channel("room-"+room.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"class_messages",filter:"room_id=eq."+room.id},p=>addMessage(p.new)).on("postgres_changes",{event:"*",schema:"public",table:"class_attendance",filter:"room_id=eq."+room.id},roster).on("postgres_changes",{event:"INSERT",schema:"public",table:"whiteboard_events",filter:"room_id=eq."+room.id},p=>draw(p.new)).on("broadcast",{event:"clear"},clearBoard).subscribe()}
-const canvas=$("board"),ctx=canvas.getContext("2d");function clearBoard(){ctx.clearRect(0,0,canvas.width,canvas.height)}
+function subscribe(){channel=sb.channel("room-"+room.id,{config:{broadcast:{self:false}}}).on("postgres_changes",{event:"INSERT",schema:"public",table:"class_messages",filter:"room_id=eq."+room.id},p=>addMessage(p.new)).on("postgres_changes",{event:"*",schema:"public",table:"class_attendance",filter:"room_id=eq."+room.id},p=>{roster();if(p.eventType==="INSERT"&&p.new.user_id!==user.id)ensurePeer(p.new.user_id)}).on("postgres_changes",{event:"INSERT",schema:"public",table:"whiteboard_events",filter:"room_id=eq."+room.id},p=>draw(p.new)).on("broadcast",{event:"clear"},clearBoard).on("broadcast",{event:"rtc-signal"},p=>handleSignal(p.payload)).subscribe(async status=>{if(status==="SUBSCRIBED"){const q=await sb.from("class_attendance").select("user_id").eq("room_id",room.id).is("left_at",null);for(const x of q.data||[])if(x.user_id!==user.id)await ensurePeer(x.user_id)}})}
+
+// تماس WebRTC گروهی (Mesh) از طریق کانال Realtime
+const peers=new Map();let micStream=null,screenStream=null;
+function signal(peerId,signal){if(channel)channel.send({type:"broadcast",event:"rtc-signal",payload:{from:user.id,to:peerId,signal}}).catch(()=>{});}
+function mediaTile(id,label,stream,muted=false){let tile=document.getElementById("media-"+id);if(!tile){tile=document.createElement("div");tile.className="media-tile";tile.id="media-"+id;const title=document.createElement("small");title.textContent=label;const video=document.createElement("video");video.autoplay=true;video.playsInline=true;video.muted=muted;tile.append(title,video);$("mediaGrid").append(tile)}const video=tile.querySelector("video");if(video.srcObject!==stream)video.srcObject=stream;return tile}
+function addLocalPreview(){if(micStream||screenStream){const tracks=[...(micStream?.getTracks()||[]),...(screenStream?.getTracks()||[])];const stream=new MediaStream(tracks);mediaTile("local","پخش شما",stream,true)}else document.getElementById("media-local")?.remove()}
+async function ensurePeer(peerId){
+ if(!peerId||peerId===user.id||peers.has(peerId))return peers.get(peerId);
+ const pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]});
+ const state={pc,polite:user.id.localeCompare(peerId)>0,ignoreOffer:false,makingOffer:false,stream:new MediaStream()};peers.set(peerId,state);
+ for(const stream of [micStream,screenStream])if(stream)for(const track of stream.getTracks())pc.addTrack(track,stream);
+ pc.ontrack=e=>{const incoming=e.streams?.[0];if(incoming){mediaTile(peerId,"شرکت‌کننده",incoming)}else{state.stream.addTrack(e.track);mediaTile(peerId,"شرکت‌کننده",state.stream)}};
+ pc.onicecandidate=e=>{if(e.candidate)signal(peerId,{candidate:e.candidate})};
+ pc.onnegotiationneeded=async()=>{try{state.makingOffer=true;await pc.setLocalDescription();signal(peerId,{description:pc.localDescription})}catch(e){$("mediaStatus").textContent="خطا در برقراری تماس: "+e.message}finally{state.makingOffer=false}};
+ pc.onconnectionstatechange=()=>{if(["failed","closed"].includes(pc.connectionState)){pc.close();peers.delete(peerId);document.getElementById("media-"+peerId)?.remove()}};
+ return state;
+}
+async function handleSignal(p){
+ if(!p||p.to!==user.id||!p.from)return;
+ const state=await ensurePeer(p.from),pc=state.pc,sig=p.signal||{};
+ try{
+  if(sig.description){const ready=!state.makingOffer&&(pc.signalingState==="stable"||pc.signalingState==="have-local-offer");const collision=sig.description.type==="offer"&&!ready;state.ignoreOffer=!state.polite&&collision;if(state.ignoreOffer)return;if(collision&&state.polite)await pc.setLocalDescription({type:"rollback"});await pc.setRemoteDescription(sig.description);if(sig.description.type==="offer"){await pc.setLocalDescription();signal(p.from,{description:pc.localDescription})}}
+  else if(sig.candidate){try{await pc.addIceCandidate(sig.candidate)}catch(e){if(!state.ignoreOffer)throw e}}
+ }catch(e){$("mediaStatus").textContent="اختلال در اتصال یکی از شرکت‌کنندگان: "+e.message}
+}
+async function addStreamToPeers(stream){for(const [id,state] of peers){for(const track of stream.getTracks())state.pc.addTrack(track,stream)}}
+$("mic").onclick=async()=>{try{
+ if(micStream){for(const track of micStream.getTracks())track.stop();for(const state of peers.values())for(const sender of state.pc.getSenders())if(sender.track?.kind==="audio")state.pc.removeTrack(sender);micStream=null;$("mic").textContent="فعال‌کردن میکروفون";$("mediaStatus").textContent="میکروفون خاموش شد."}
+ else{micStream=await navigator.mediaDevices.getUserMedia({audio:true});await addStreamToPeers(micStream);$("mic").textContent="خاموش‌کردن میکروفون";$("mediaStatus").textContent="میکروفون فعال است."}
+ addLocalPreview();
+ }catch(e){micStream=null;$("mediaStatus").textContent="دسترسی به میکروفون ممکن نشد: "+e.message}
+};
+$("screen").onclick=async()=>{try{
+ if(!isAdmin||!token)throw Error("اشتراک صفحه فقط برای مدیر واردشده مجاز است.");
+ await admin("dashboard");
+ if(screenStream){for(const track of screenStream.getTracks())track.stop();screenStream=null;for(const state of peers.values())for(const sender of state.pc.getSenders())if(sender.track?.kind==="video")state.pc.removeTrack(sender);$("screen").textContent="اشتراک صفحه";$("mediaStatus").textContent="اشتراک صفحه متوقف شد."}
+ else{screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});await addStreamToPeers(screenStream);const vt=screenStream.getVideoTracks()[0];if(vt)vt.onended=()=>{if(screenStream){for(const t of screenStream.getTracks())t.stop();screenStream=null;for(const state of peers.values())for(const sender of state.pc.getSenders())if(sender.track?.kind==="video")state.pc.removeTrack(sender);$("screen").textContent="اشتراک صفحه";addLocalPreview()}};$("screen").textContent="توقف اشتراک صفحه";$("mediaStatus").textContent="اشتراک صفحه فعال است."}
+ addLocalPreview();
+ }catch(e){$("mediaStatus").textContent=e.message||"اشتراک صفحه انجام نشد."}
+};
+\nconst canvas=$("board"),ctx=canvas.getContext("2d");function clearBoard(){ctx.clearRect(0,0,canvas.width,canvas.height)}
 function draw(e){if(e.event_type==="clear"){clearBoard();return}const pts=e.payload?.points;if(!Array.isArray(pts))return;ctx.strokeStyle=e.payload.erase?"white":"#172033";ctx.lineWidth=4;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x*1200,p.y*600):ctx.moveTo(p.x*1200,p.y*600));ctx.stroke()}
 async function loadBoard(){clearBoard();const q=await sb.from("whiteboard_events").select("*").eq("room_id",room.id).order("created_at").limit(300);(q.data||[]).forEach(draw)}
 canvas.onpointerdown=e=>{drawing=true;last=e;canvas.setPointerCapture(e.pointerId)};
 canvas.onpointermove=e=>{if(!drawing)return;const r=canvas.getBoundingClientRect(),a={x:(last.clientX-r.left)/r.width,y:(last.clientY-r.top)/r.height},b={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};ctx.strokeStyle="#172033";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(a.x*1200,a.y*600);ctx.lineTo(b.x*1200,b.y*600);ctx.stroke();last=e};
 canvas.onpointerup=async e=>{if(!drawing)return;drawing=false;const r=canvas.getBoundingClientRect(),p1={x:(last.clientX-r.left)/r.width,y:(last.clientY-r.top)/r.height},p2={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};const q=await sb.from("whiteboard_events").insert({room_id:room.id,user_id:user.id,event_type:"stroke",payload:{points:[p1,p2]}});if(q.error)say(q.error.message)};
 $("clear").onclick=async()=>{if(!isAdmin)return say("فقط مدیر می‌تواند تخته را پاک کند.");try{await admin("clear_whiteboard",{room_id:room.id});clearBoard();await channel.send({type:"broadcast",event:"clear",payload:{}})}catch(e){say(e.message)}};
-$("leave").onclick=async()=>{if(attendanceId)await sb.from("class_attendance").update({left_at:new Date().toISOString()}).eq("id",attendanceId);if(channel)await sb.removeChannel(channel);room=null;hide("class");if(isAdmin){show("admin");await refreshAdmin()}else{show("home");await loadRooms()}};
+$("leave").onclick=async()=>{if(attendanceId)await sb.from("class_attendance").update({left_at:new Date().toISOString()}).eq("id",attendanceId);if(channel)await sb.removeChannel(channel);for(const state of peers.values())state.pc.close();peers.clear();for(const stream of [micStream,screenStream])if(stream)for(const track of stream.getTracks())track.stop();micStream=null;screenStream=null;$("mediaGrid").innerHTML="";$("mic").textContent="فعال‌کردن میکروفون";$("screen").textContent="اشتراک صفحه (فقط مدیر)";room=null;hide("class");if(isAdmin){show("admin");await refreshAdmin()}else{show("home");await loadRooms()}};
 await loadRooms().catch(e=>say("خطا در دریافت کلاس‌ها: "+e.message));
 const saved=sessionStorage.getItem("classroom_admin_session");if(saved){token=saved;isAdmin=true;try{await admin("dashboard");hide("home");show("admin");await refreshAdmin()}catch{sessionStorage.removeItem("classroom_admin_session");token=""}}
 </script></body></html>
