@@ -38,7 +38,7 @@ input,select,textarea{background:#101a2d;color:white;border:1px solid #35445f}bu
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,ADMIN_LOGIN_URL,ADMIN_API_URL} from "./config.js";
 const sb=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY),$=id=>document.getElementById(id);
-let user=null,room=null,name="",isAdmin=false,token="",attendanceId=null,channel=null,erase=false,drawing=false,last=null;
+let user=null,room=null,name="",isAdmin=false,token="",attendanceId=null,channel=null,erase=false,drawing=false,last=null,strokePoints=[];
 const show=id=>$(id).classList.remove("hidden"),hide=id=>$(id).classList.add("hidden"),say=s=>{$("status").textContent=s};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function admin(action,extra={}){const r=await fetch(ADMIN_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_token:token,action,...extra})});const j=await r.json();if(!r.ok)throw Error(j.error||"خطای مدیر");return j}
@@ -104,9 +104,11 @@ $("screen").onclick=async()=>{try{
 const canvas=$("board"),ctx=canvas.getContext("2d");function clearBoard(){ctx.clearRect(0,0,canvas.width,canvas.height)}
 function draw(e){if(e.event_type==="clear"){clearBoard();return}const pts=e.payload?.points;if(!Array.isArray(pts))return;ctx.strokeStyle=e.payload.erase?"white":"#172033";ctx.lineWidth=4;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x*1200,p.y*600):ctx.moveTo(p.x*1200,p.y*600));ctx.stroke()}
 async function loadBoard(){clearBoard();const q=await sb.from("whiteboard_events").select("*").eq("room_id",room.id).order("created_at").limit(300);(q.data||[]).forEach(draw)}
-canvas.onpointerdown=e=>{drawing=true;last=e;canvas.setPointerCapture(e.pointerId)};
-canvas.onpointermove=e=>{if(!drawing)return;const r=canvas.getBoundingClientRect(),a={x:(last.clientX-r.left)/r.width,y:(last.clientY-r.top)/r.height},b={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};ctx.strokeStyle="#172033";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(a.x*1200,a.y*600);ctx.lineTo(b.x*1200,b.y*600);ctx.stroke();last=e};
-canvas.onpointerup=async e=>{if(!drawing)return;drawing=false;const r=canvas.getBoundingClientRect(),p1={x:(last.clientX-r.left)/r.width,y:(last.clientY-r.top)/r.height},p2={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};const q=await sb.from("whiteboard_events").insert({room_id:room.id,user_id:user.id,event_type:"stroke",payload:{points:[p1,p2]}});if(q.error)say(q.error.message)};
+function boardPoint(e){const r=canvas.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}
+canvas.onpointerdown=e=>{drawing=true;last=e;strokePoints=[boardPoint(e)];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!drawing)return;const a=boardPoint(last),b=boardPoint(e);strokePoints.push(b);ctx.strokeStyle="#172033";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(a.x*1200,a.y*600);ctx.lineTo(b.x*1200,b.y*600);ctx.stroke();last=e};
+async function finishStroke(e){if(!drawing)return;const p=boardPoint(e),prev=strokePoints[strokePoints.length-1];if(!prev||Math.abs(prev.x-p.x)+Math.abs(prev.y-p.y)>0.001)strokePoints.push(p);drawing=false;const points=strokePoints;strokePoints=[];if(points.length<2)return;const q=await sb.from("whiteboard_events").insert({room_id:room.id,user_id:user.id,event_type:"stroke",payload:{points}});if(q.error)say(q.error.message)}
+canvas.onpointerup=finishStroke;canvas.onpointercancel=finishStroke;
 $("clear").onclick=async()=>{if(!isAdmin)return say("فقط مدیر می‌تواند تخته را پاک کند.");try{await admin("clear_whiteboard",{room_id:room.id});clearBoard();await channel.send({type:"broadcast",event:"clear",payload:{}})}catch(e){say(e.message)}};
 $("leave").onclick=async()=>{if(attendanceId)await sb.from("class_attendance").update({left_at:new Date().toISOString()}).eq("id",attendanceId);if(channel)await sb.removeChannel(channel);for(const state of peers.values())state.pc.close();peers.clear();for(const stream of [micStream,screenStream])if(stream)for(const track of stream.getTracks())track.stop();micStream=null;screenStream=null;$("mediaGrid").innerHTML="";$("mic").textContent="فعال‌کردن میکروفون";$("screen").textContent="اشتراک صفحه (فقط مدیر)";room=null;hide("class");if(isAdmin){show("admin");await refreshAdmin()}else{show("home");await loadRooms()}};
 await loadRooms().catch(e=>say("خطا در دریافت کلاس‌ها: "+e.message));
