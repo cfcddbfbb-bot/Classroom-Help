@@ -3,60 +3,58 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>کلاس رفع اشکال آنلاین</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-:root{color-scheme:dark;font-family:'Vazirmatn',Tahoma,sans-serif;background:#0b1220;color:#e8edf5;font-synthesis:none;text-rendering:optimizeLegibility}
+<style>:root{color-scheme:light;font-family:Tahoma,"Segoe UI",sans-serif;background:#f3f6fa;color:#17283d;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,rgba(45,76,122,.34),transparent 54%),#0b1220;color:#e8edf5}
-main{width:min(1120px,100%);margin:0 auto;padding:30px 24px 56px}
-.brand-header{display:flex;align-items:center;gap:15px;padding:8px 0 28px;border-bottom:1px solid #263348;margin-bottom:28px}
-.brand-mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,#244a70,#14283f);border:1px solid #426080;display:grid;place-items:center;color:#b9d8f2;font-size:19px;font-weight:800;box-shadow:0 8px 24px #0004}
-.brand-copy h1{font-size:21px;letter-spacing:-.4px;margin:0 0 3px;font-weight:700;color:#f4f7fb}
-.brand-copy p{margin:0;color:#8798ad;font-size:12px}
-h2{font-size:17px;font-weight:700;margin:0 0 18px;color:#f1f5fa}
-h3{font-size:15px;font-weight:650;margin:0 0 16px;color:#e8eef6}
-.card{background:linear-gradient(155deg,rgba(23,36,55,.98),rgba(17,28,44,.98));border:1px solid #2b3b51;border-radius:15px;padding:23px;margin:14px 0;box-shadow:0 14px 36px rgba(0,0,0,.13)}
-#home{gap:16px;align-items:stretch}
-#home .card{padding:27px;min-height:300px}
-#home .card:first-child{border-top:2px solid #527d9d}
-#home .card:last-child{border-top:2px solid #64748b}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:15px}
-label{display:block;color:#aab8c8;font-size:12px;margin:14px 0 5px}
-input,select,textarea,button{font:inherit;border-radius:9px;padding:11px 13px;width:100%;margin:5px 0}
-input,select,textarea{background:#0d1929;color:#edf3f9;border:1px solid #34465d;outline:none;transition:border-color .18s,box-shadow .18s}
-input:focus,select:focus,textarea:focus{border-color:#6f9cbd;box-shadow:0 0 0 3px #6f9cbd20}
-input::placeholder,textarea::placeholder{color:#718198}
-textarea{min-height:88px;resize:vertical}
-button{border:1px solid transparent;background:#3c6687;color:#fff;cursor:pointer;font-weight:600;transition:background .18s,border-color .18s,transform .18s}
-button:hover{background:#4b789b}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#eaf0f6 0,#f6f8fb 260px,#f6f8fb 100%);color:#17283d}
+main{width:min(1160px,100%);margin:0 auto;padding:34px 26px 64px}
+.brand-header{display:flex;align-items:center;gap:16px;padding:18px 22px;margin:0 0 30px;background:#102b46;border:1px solid #1e4263;border-radius:16px;box-shadow:0 12px 30px rgba(16,43,70,.12)}
+.brand-mark{width:50px;height:50px;flex:0 0 50px;border-radius:12px;background:#e8f1f8;border:1px solid #c6d9e8;display:grid;place-items:center;color:#173c5d;font-size:19px;font-weight:800;box-shadow:none}
+.brand-copy h1{font-size:21px;letter-spacing:-.3px;margin:0 0 5px;font-weight:700;color:#fff}
+.brand-copy p{margin:0;color:#c3d3e1;font-size:12px}
+h2{font-size:18px;font-weight:700;margin:0 0 20px;color:#18344f}
+h3{font-size:15px;font-weight:700;margin:0 0 16px;color:#203e5a}
+.card{background:#fff;border:1px solid #dce5ed;border-radius:13px;padding:25px;margin:15px 0;box-shadow:0 5px 18px rgba(27,53,78,.055)}
+#home{gap:18px;align-items:stretch}
+#home .card{padding:30px;min-height:300px}
+#home .card:first-child{border-top:3px solid #2e668d}
+#home .card:last-child{border-top:3px solid #58758d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+label{display:block;color:#40566c;font-size:12px;font-weight:600;margin:14px 0 6px}
+input,select,textarea,button{font:inherit;border-radius:8px;padding:12px 14px;width:100%;margin:6px 0}
+input,select,textarea{background:#fbfdff;color:#17283d;border:1px solid #cbd7e2;outline:none;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus,textarea:focus{border-color:#3979a7;box-shadow:0 0 0 3px rgba(57,121,167,.13)}
+input::placeholder,textarea::placeholder{color:#8798a8}
+textarea{min-height:92px;resize:vertical}
+button{border:1px solid #244e70;background:#244e70;color:#fff;cursor:pointer;font-weight:700;transition:background .18s,border-color .18s,transform .18s}
+button:hover{background:#183c5b;border-color:#183c5b}
 button:active{transform:translateY(1px)}
-button.secondary{background:#1c2b3e;border-color:#3a4b60;color:#dce6f0}
-button.secondary:hover{background:#273a50}
-button.danger{background:#522b35;border-color:#75414d;color:#ffdce1}
-button.danger:hover{background:#673641}
+button.secondary{background:#edf3f7;border-color:#cbd8e3;color:#294a66}
+button.secondary:hover{background:#e0eaf1}
+button.danger{background:#fff1f1;border-color:#edc9c9;color:#9d3434}
+button.danger:hover{background:#ffe5e5}
 .hidden{display:none!important}
-.muted{color:#91a1b5;font-size:12px;line-height:1.8}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.muted{color:#718397;font-size:12px;line-height:1.9}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row button{width:auto;min-width:105px}
 .grow{flex:1;min-width:0}
-.room,.person,.message{padding:12px 14px;border:1px solid #30445b;border-radius:10px;margin:8px 0;background:#101d2d}
+.room,.person,.message{padding:13px 15px;border:1px solid #dce5ed;border-radius:9px;margin:8px 0;background:#f8fafc}
 .room{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .room button{min-width:76px;padding:9px 11px;font-size:12px}
-.person{display:inline-flex;margin:4px 5px 4px 0;color:#d6e0ea;font-size:12px}
-.chat{height:340px;overflow:auto;background:#0c1827;border:1px solid #293b50;border-radius:11px;padding:12px}
-.message{background:#142338;line-height:1.8;overflow-wrap:anywhere}
-.message b{color:#9fc4e2}
+.person{display:inline-flex;margin:4px 5px 4px 0;color:#29445d;font-size:12px;background:#eef4f8}
+.chat{height:340px;overflow:auto;background:#f8fafc;border:1px solid #dce5ed;border-radius:10px;padding:12px}
+.message{background:#fff;line-height:1.9;overflow-wrap:anywhere}
+.message b{color:#245b82}
 canvas{display:block;width:100%;height:330px;background:#fff;border-radius:9px;border:1px solid #cbd5e1;touch-action:none}
 .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:13px}
-.media-tile{background:#0b1726;border:1px solid #34485e;border-radius:11px;padding:9px}
-.media-tile video{width:100%;max-height:260px;background:#000;border-radius:7px}
-.media-tile small{display:block;color:#a9b9ca;margin:4px}
-#status{margin-top:20px;padding:8px 2px;color:#a9b9ca}
+.media-tile{background:#f7fafc;border:1px solid #d7e1e9;border-radius:10px;padding:10px}
+.media-tile video{width:100%;max-height:260px;background:#152536;border-radius:7px}
+.media-tile small{display:block;color:#536b80;margin:5px}
+#status{margin-top:20px;padding:12px 14px;color:#536b80;background:#eaf1f6;border:1px solid #dbe5ed;border-radius:9px}
 #class>.row,#admin>.row{padding:8px 2px 14px}
 #classTitle{margin:0 0 4px}
 #identity{display:block}
-#admin .card h3,#class .card h3{padding-bottom:11px;border-bottom:1px solid #2a3a4e}
-@media(max-width:640px){main{padding:18px 14px 38px}.brand-header{padding-bottom:19px;margin-bottom:20px}.brand-copy h1{font-size:18px}#home .card{min-height:0;padding:20px}.card{padding:17px;margin:10px 0}.room{align-items:flex-start;flex-direction:column}.room .row{width:100%}.room button{flex:1}.row button{min-width:0}canvas{height:260px}}
+#admin .card h3,#class .card h3{padding-bottom:12px;border-bottom:1px solid #e4ebf1}
+@media(max-width:640px){main{padding:16px 13px 38px}.brand-header{padding:15px;margin-bottom:20px}.brand-mark{width:44px;height:44px;flex-basis:44px}.brand-copy h1{font-size:17px}#home .card{min-height:0;padding:21px}.card{padding:17px;margin:11px 0}.room{align-items:flex-start;flex-direction:column}.room .row{width:100%}.room button{flex:1}.row button{min-width:0}canvas{height:260px}}
 </style>
 </head>
 <body><main>
