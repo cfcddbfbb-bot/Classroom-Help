@@ -71,7 +71,7 @@ async function ensurePeer(peerId){
  const pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]});
  const state={pc,polite:user.id.localeCompare(peerId)>0,ignoreOffer:false,makingOffer:false,stream:new MediaStream()};peers.set(peerId,state);
  for(const stream of [micStream,screenStream])if(stream)for(const track of stream.getTracks())pc.addTrack(track,stream);
- pc.ontrack=e=>{const incoming=e.streams?.[0];if(incoming){mediaTile(peerId,"شرکت‌کننده",incoming)}else{state.stream.addTrack(e.track);mediaTile(peerId,"شرکت‌کننده",state.stream)}};
+ pc.ontrack=e=>{if(!state.stream.getTracks().some(t=>t.id===e.track.id))state.stream.addTrack(e.track);mediaTile(peerId,"شرکت‌کننده",state.stream)};
  pc.onicecandidate=e=>{if(e.candidate)signal(peerId,{candidate:e.candidate})};
  pc.onnegotiationneeded=async()=>{try{state.makingOffer=true;await pc.setLocalDescription();signal(peerId,{description:pc.localDescription})}catch(e){$("mediaStatus").textContent="خطا در برقراری تماس: "+e.message}finally{state.makingOffer=false}};
  pc.onconnectionstatechange=()=>{if(["failed","closed"].includes(pc.connectionState)){pc.close();peers.delete(peerId);document.getElementById("media-"+peerId)?.remove()}};
