@@ -37,13 +37,31 @@ canvas{display:block;width:100%;height:280px;background:#f8fbff;border:1px solid
 #admin>.row,#classroom>.row{padding:10px 2px}#admin>.row h2,#classroom>.row h2{margin-bottom:4px}#message{margin:5px 0}
 @media(max-width:600px){main{padding:17px 13px 38px}.top{min-height:125px;padding:21px 18px;border-radius:20px;gap:14px}.logo{flex-basis:50px;width:50px;height:50px;border-radius:16px}.top h1{font-size:20px}.top p{font-size:11px}.card{padding:18px;border-radius:17px}.grid{gap:13px;margin-top:15px}.row button{min-width:0}.chat{height:280px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.home-panel{max-width:760px;margin:26px auto 0;padding:clamp(20px,4vw,34px)}
+.home-panel>h2{font-size:clamp(20px,4vw,25px);margin-bottom:8px}
+.home-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 18px}
+.home-switch button{margin:0;min-height:48px}
+.login-panel{padding-top:8px;animation:panelIn .22s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:440px){.home-switch{grid-template-columns:1fr}.home-panel{margin-top:16px}}
 </style>
 </head>
 <body><main>
 <header class="top"><div class="logo">CH</div><div><h1>سامانه کلاس رفع اشکال</h1><p>یادگیری، تعامل و حل مسئله؛ در یک فضای آنلاین مدرن</p></div></header>
-<section id="home" class="grid">
-<div class="card"><h2>ورود دانش‌آموز</h2><label>نام نمایشی</label><input id="studentName" maxlength="80" placeholder="نام و نام خانوادگی"><label>کلاس</label><select id="roomSelect"><option value="">در حال بارگذاری...</option></select><label>کد اختصاصی کلاس</label><input id="joinCode" maxlength="32" autocomplete="off" placeholder="کدی که مدیر کلاس داده است"><button id="joinBtn">ورود به کلاس</button><p class="muted">کد ورود را فقط از مدیر همان کلاس دریافت کن.</p></div>
-<div class="card"><h2>ورود مدیر</h2><label>شناسه مدیر (ایمیل)</label><input id="adminEmail" type="email" autocomplete="username" placeholder="ایمیل حساب مدیر"><label>کلمه عبور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="کلمه عبور"><button id="loginBtn">ورود به پنل مدیریت</button><p class="muted">حساب مدیر باید از قبل در بخش Authentication پروژه ساخته شده باشد.</p></div>
+<section id="home" class="card home-panel">
+<h2>به کلاس رفع اشکال خوش آمدی</h2>
+<p class="muted">برای ادامه، نوع ورود را انتخاب کن. همه بخش‌های ورود در همین پنل نمایش داده می‌شوند.</p>
+<div class="home-switch">
+<button id="studentToggle" type="button" aria-expanded="true">ورود دانش‌آموز</button>
+<button id="adminToggle" type="button" class="secondary" aria-expanded="false">ورود مدیر</button>
+</div>
+<div id="studentLoginPanel" class="login-panel">
+<label>نام نمایشی</label><input id="studentName" maxlength="80" placeholder="نام و نام خانوادگی"><label>کلاس</label><select id="roomSelect"><option value="">در حال بارگذاری...</option></select><label>کد اختصاصی کلاس</label><input id="joinCode" maxlength="32" autocomplete="off" placeholder="کدی که مدیر کلاس داده است"><button id="joinBtn">ورود به کلاس</button><p class="muted">کد ورود را فقط از مدیر همان کلاس دریافت کن.</p>
+</div>
+<div id="adminLoginPanel" class="login-panel hidden">
+<label>شناسه مدیر (ایمیل)</label><input id="adminEmail" type="email" autocomplete="username" placeholder="ایمیل حساب مدیر"><label>کلمه عبور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="کلمه عبور"><button id="loginBtn">ورود به پنل مدیریت</button><p class="muted">ورود مدیر فقط با حساب مجاز انجام می‌شود.</p>
+</div>
 </section>
 <section id="admin" class="hidden">
 <div class="row" style="margin-top:22px"><h2 class="grow">پنل مدیریت</h2><button id="logoutBtn" class="danger">خروج</button></div>
@@ -67,6 +85,9 @@ const $=id=>document.getElementById(id);
 let sessionUser=null,adminMode=false,currentRoom=null,memberId=null,attendanceId=null,channel=null,drawActive=false,lastPoint=null,stroke=[];
 const say=t=>{$("status").textContent=t};
 const show=id=>$(id).classList.remove("hidden"),hide=id=>$(id).classList.add("hidden");
+$("studentToggle").onclick=()=>{show("studentLoginPanel");hide("adminLoginPanel");$("studentToggle").classList.remove("secondary");$("adminToggle").classList.add("secondary");$("studentToggle").setAttribute("aria-expanded","true");$("adminToggle").setAttribute("aria-expanded","false")};
+$("adminToggle").onclick=()=>{show("adminLoginPanel");hide("studentLoginPanel");$("adminToggle").classList.remove("secondary");$("studentToggle").classList.add("secondary");$("adminToggle").setAttribute("aria-expanded","true");$("studentToggle").setAttribute("aria-expanded","false")};
+
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function hashCode(value){const bytes=new TextEncoder().encode(value.trim().toUpperCase());const digest=await crypto.subtle.digest("SHA-256",bytes);return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function loadPublicRooms(){const q=await sb.from("classrooms").select("id,title,description,is_active").eq("is_active",true).order("created_at",{ascending:false});if(q.error)throw q.error;const sel=$("roomSelect");sel.innerHTML="";if(!q.data?.length){sel.innerHTML='<option value="">کلاس فعالی وجود ندارد</option>';return}for(const r of q.data){const o=document.createElement("option");o.value=r.id;o.textContent=r.title;sel.append(o)}}
