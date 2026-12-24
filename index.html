@@ -2,167 +2,61 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>کلاس رفع اشکال آنلاین</title>
-<style>:root{color-scheme:light;font-family:Tahoma,"Segoe UI",sans-serif;background:#f3f6fa;color:#17283d;font-synthesis:none;text-rendering:optimizeLegibility}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(180deg,#eaf0f6 0,#f6f8fb 260px,#f6f8fb 100%);color:#17283d}
-main{width:min(1160px,100%);margin:0 auto;padding:34px 26px 64px}
-.brand-header{display:flex;align-items:center;gap:16px;padding:18px 22px;margin:0 0 30px;background:#102b46;border:1px solid #1e4263;border-radius:16px;box-shadow:0 12px 30px rgba(16,43,70,.12)}
-.brand-mark{width:50px;height:50px;flex:0 0 50px;border-radius:12px;background:#e8f1f8;border:1px solid #c6d9e8;display:grid;place-items:center;color:#173c5d;font-size:19px;font-weight:800;box-shadow:none}
-.brand-copy h1{font-size:21px;letter-spacing:-.3px;margin:0 0 5px;font-weight:700;color:#fff}
-.brand-copy p{margin:0;color:#c3d3e1;font-size:12px}
-h2{font-size:18px;font-weight:700;margin:0 0 20px;color:#18344f}
-h3{font-size:15px;font-weight:700;margin:0 0 16px;color:#203e5a}
-.card{background:#fff;border:1px solid #dce5ed;border-radius:13px;padding:25px;margin:15px 0;box-shadow:0 5px 18px rgba(27,53,78,.055)}
-#home{gap:18px;align-items:stretch}
-#home .card{padding:30px;min-height:300px}
-#home .card:first-child{border-top:3px solid #2e668d}
-#home .card:last-child{border-top:3px solid #58758d}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
-label{display:block;color:#40566c;font-size:12px;font-weight:600;margin:14px 0 6px}
-input,select,textarea,button{font:inherit;border-radius:8px;padding:12px 14px;width:100%;margin:6px 0}
-input,select,textarea{background:#fbfdff;color:#17283d;border:1px solid #cbd7e2;outline:none;transition:border-color .18s,box-shadow .18s}
-input:focus,select:focus,textarea:focus{border-color:#3979a7;box-shadow:0 0 0 3px rgba(57,121,167,.13)}
-input::placeholder,textarea::placeholder{color:#8798a8}
-textarea{min-height:92px;resize:vertical}
-button{border:1px solid #244e70;background:#244e70;color:#fff;cursor:pointer;font-weight:700;transition:background .18s,border-color .18s,transform .18s}
-button:hover{background:#183c5b;border-color:#183c5b}
-button:active{transform:translateY(1px)}
-button.secondary{background:#edf3f7;border-color:#cbd8e3;color:#294a66}
-button.secondary:hover{background:#e0eaf1}
-button.danger{background:#fff1f1;border-color:#edc9c9;color:#9d3434}
-button.danger:hover{background:#ffe5e5}
-.hidden{display:none!important}
-.muted{color:#718397;font-size:12px;line-height:1.9}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.row button{width:auto;min-width:105px}
-.grow{flex:1;min-width:0}
-.room,.person,.message{padding:13px 15px;border:1px solid #dce5ed;border-radius:9px;margin:8px 0;background:#f8fafc}
-.room{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.room button{min-width:76px;padding:9px 11px;font-size:12px}
-.person{display:inline-flex;margin:4px 5px 4px 0;color:#29445d;font-size:12px;background:#eef4f8}
-.chat{height:340px;overflow:auto;background:#f8fafc;border:1px solid #dce5ed;border-radius:10px;padding:12px}
-.message{background:#fff;line-height:1.9;overflow-wrap:anywhere}
-.message b{color:#245b82}
-.captcha-box{min-height:66px;display:flex;align-items:center;justify-content:flex-start;margin:10px 0;overflow:hidden}
-canvas{display:block;width:100%;height:330px;background:#fff;border-radius:9px;border:1px solid #cbd5e1;touch-action:none}
-.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:13px}
-.media-tile{background:#f7fafc;border:1px solid #d7e1e9;border-radius:10px;padding:10px}
-.media-tile video{width:100%;max-height:260px;background:#152536;border-radius:7px}
-.media-tile small{display:block;color:#536b80;margin:5px}
-#status{margin-top:20px;padding:12px 14px;color:#536b80;background:#eaf1f6;border:1px solid #dbe5ed;border-radius:9px}
-#class>.row,#admin>.row{padding:8px 2px 14px}
-#classTitle{margin:0 0 4px}
-#identity{display:block}
-#admin .card h3,#class .card h3{padding-bottom:12px;border-bottom:1px solid #e4ebf1}
-@media(max-width:640px){main{padding:16px 13px 38px}.brand-header{padding:15px;margin-bottom:20px}.brand-mark{width:44px;height:44px;flex-basis:44px}.brand-copy h1{font-size:17px}#home .card{min-height:0;padding:21px}.card{padding:17px;margin:11px 0}.room{align-items:flex-start;flex-direction:column}.room .row{width:100%}.room button{flex:1}.row button{min-width:0}canvas{height:260px}}
+<title>Classroom Help | کلاس رفع اشکال</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color:#17283d;background:#f3f6fa}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf0f6,#f7f9fc 300px);min-height:100vh}main{max-width:1080px;margin:auto;padding:28px 18px 60px}.top{background:#102b46;color:white;padding:22px 24px;border-radius:16px;display:flex;align-items:center;gap:15px;box-shadow:0 12px 30px #102b4618}.logo{width:48px;height:48px;border-radius:12px;background:#e8f1f8;color:#173c5d;display:grid;place-items:center;font-weight:900}.top h1{font-size:20px;margin:0 0 5px}.top p{font-size:12px;color:#c5d5e2;margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:18px}.card{background:white;border:1px solid #dce5ed;border-radius:13px;padding:22px;margin-top:16px;box-shadow:0 5px 18px #1b354e09}.grid .card{margin:0}h2{font-size:17px;margin:0 0 18px;color:#18344f}h3{font-size:15px;margin:0 0 14px;color:#203e5a}label{display:block;font-size:12px;color:#40566c;margin:12px 0 6px}input,textarea,select,button{font:inherit;width:100%;padding:12px 13px;border-radius:8px;margin:5px 0}input,textarea,select{border:1px solid #cbd7e2;background:#fbfdff;color:#17283d}textarea{min-height:75px}button{border:1px solid #244e70;background:#244e70;color:white;font-weight:700;cursor:pointer}button.secondary{background:#edf3f7;border-color:#cbd8e3;color:#294a66}button.danger{background:#fff1f1;border-color:#edc9c9;color:#9d3434}.hidden{display:none!important}.muted{color:#718397;font-size:12px;line-height:1.9}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row button{width:auto}.grow{flex:1;min-width:0}.item{border:1px solid #dce5ed;background:#f8fafc;padding:12px;border-radius:9px;margin:8px 0}.chat{height:300px;overflow:auto;background:#f8fafc;border:1px solid #dce5ed;border-radius:9px;padding:10px}.msg{background:white;border:1px solid #e1e8ee;border-radius:8px;padding:9px;margin:7px 0;overflow-wrap:anywhere}.person{display:inline-block;background:#eef4f8;border-radius:30px;padding:6px 10px;margin:4px;font-size:12px}canvas{width:100%;height:280px;border:1px solid #cbd5e1;border-radius:9px;touch-action:none}.status{background:#eaf1f6;border:1px solid #dbe5ed;padding:12px;border-radius:9px;margin-top:18px;font-size:12px;color:#536b80}.code{font-size:20px;letter-spacing:3px;font-weight:bold;color:#174e77}.foot{font-size:11px;color:#8292a2;text-align:center;margin-top:24px}@media(max-width:600px){main{padding:14px 12px 36px}.top{padding:16px}.top h1{font-size:17px}.card{padding:16px}}
 </style>
 </head>
 <body><main>
-<header class="brand-header"><div class="brand-mark">CH</div><div class="brand-copy"><h1>کلاس رفع اشکال آنلاین</h1><p>سامانه آموزش و تعامل زنده</p></div></header>
+<header class="top"><div class="logo">CH</div><div><h1>سامانه کلاس رفع اشکال</h1><p>محیط آموزشی آنلاین، ساده و امن</p></div></header>
 <section id="home" class="grid">
-<div class="card"><h2>ورود دانش‌آموز</h2><label>نام نمایشی</label><input id="studentName" maxlength="80" placeholder="نام و نام خانوادگی"><label>کلاس فعال</label><select id="rooms"></select><div id="studentCaptcha" class="captcha-box"></div><p class="muted">برای جلوگیری از ورود ربات‌ها، تأیید امنیتی را کامل کن.</p><button id="join">ورود به کلاس</button><p class="muted">ورود ناشناس باید در تنظیمات Supabase فعال باشد.</p></div>
-<div class="card"><h2>ورود مدیر</h2><input id="adminId" placeholder="شناسه مدیر" autocomplete="username"><input id="adminCode" type="password" placeholder="کد اختصاصی" autocomplete="current-password"><div id="adminCaptcha" class="captcha-box"></div><p class="muted">برای ورود مدیر، تأیید امنیتی Cloudflare را کامل کن.</p><button id="login">ورود امن مدیر</button></div>
+<div class="card"><h2>ورود دانش‌آموز</h2><label>نام نمایشی</label><input id="studentName" maxlength="80" placeholder="نام و نام خانوادگی"><label>کلاس</label><select id="roomSelect"><option value="">در حال بارگذاری...</option></select><label>کد اختصاصی کلاس</label><input id="joinCode" maxlength="32" autocomplete="off" placeholder="کدی که مدیر کلاس داده است"><button id="joinBtn">ورود به کلاس</button><p class="muted">کد ورود را فقط از مدیر همان کلاس دریافت کن.</p></div>
+<div class="card"><h2>ورود مدیر</h2><label>شناسه مدیر (ایمیل)</label><input id="adminEmail" type="email" autocomplete="username" placeholder="ایمیل حساب مدیر"><label>کلمه عبور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="کلمه عبور"><button id="loginBtn">ورود به پنل مدیریت</button><p class="muted">حساب مدیر باید از قبل در بخش Authentication پروژه ساخته شده باشد.</p></div>
 </section>
 <section id="admin" class="hidden">
-<div class="row"><h2 class="grow">پنل مدیر</h2><button id="refresh" class="secondary">به‌روزرسانی</button><button id="logout" class="danger">خروج</button></div>
-<div class="card"><h3>ساخت کلاس</h3><input id="roomTitle" maxlength="120" placeholder="عنوان کلاس"><textarea id="roomDesc" maxlength="1000" placeholder="توضیحات (اختیاری)"></textarea><button id="create">ایجاد کلاس</button></div>
-<div class="card"><h3>کلاس‌ها</h3><div id="roomList"></div></div>
-<div class="grid"><div class="card"><h3>حاضران</h3><div id="attendance"></div></div><div class="card"><h3>آخرین پیام‌ها</h3><div id="latest"></div></div></div>
+<div class="row" style="margin-top:22px"><h2 class="grow">پنل مدیریت</h2><button id="logoutBtn" class="danger">خروج</button></div>
+<div class="card"><h3>ایجاد کلاس جدید</h3><label>عنوان کلاس</label><input id="classTitle" maxlength="120" placeholder="مثلاً رفع اشکال ریاضی"><label>توضیحات</label><textarea id="classDesc" maxlength="1000" placeholder="توضیحات اختیاری"></textarea><button id="createBtn">ساخت کلاس و تولید کد ورود</button><div id="newCode" class="muted"></div></div>
+<div class="card"><h3>کلاس‌های من</h3><div id="myRooms" class="muted">در حال دریافت...</div></div>
 </section>
-<section id="class" class="hidden">
-<div class="row"><div class="grow"><h2 id="classTitle"></h2><span id="identity" class="muted"></span></div><button id="leave" class="danger">خروج از کلاس</button></div>
+<section id="classroom" class="hidden">
+<div class="row" style="margin-top:22px"><div class="grow"><h2 id="roomTitle"></h2><span id="who" class="muted"></span></div><button id="leaveBtn" class="danger">خروج از کلاس</button></div>
 <div class="card"><h3>حاضران</h3><div id="roster"></div></div>
-<div class="card"><h3>صدا و اشتراک صفحه</h3><div class="row"><button id="mic" class="secondary">فعال‌کردن میکروفون</button><button id="screen">اشتراک صفحه (فقط مدیر)</button></div><div id="mediaStatus" class="muted">برای تماس، اجازه میکروفون یا اشتراک صفحه را از مرورگر بده.</div><div id="mediaGrid" class="media-grid"></div></div>
-<div class="card"><h3>گفت‌وگو</h3><div id="chat" class="chat"></div><div class="row"><input id="message" placeholder="پیام خود را بنویسید"><button id="send">ارسال</button></div></div>
-<div class="card"><h3>وایت‌برد</h3><canvas id="board" width="1200" height="600"></canvas><div class="row"><button id="clear" class="secondary">پاک‌کردن تخته (مدیر)</button></div></div>
+<div class="card"><h3>گفت‌وگوی زنده</h3><div id="chat" class="chat"></div><div class="row"><input id="message" class="grow" maxlength="2000" placeholder="پیام خود را بنویسید"><button id="sendBtn">ارسال</button></div></div>
+<div class="card"><h3>وایت‌برد مشترک</h3><canvas id="board" width="1200" height="600"></canvas><div class="row"><button id="clearBtn" class="secondary">پاک‌کردن تخته</button></div><p class="muted">این نسخه اولیه امکانات پایه کلاس را دارد؛ تماس صوتی و اشتراک صفحه هنوز پیاده‌سازی نشده‌اند.</p></div>
 </section>
-<p id="status" class="muted" role="status"></p>
+<div id="status" class="status" role="status">برای شروع، یکی از روش‌های ورود را انتخاب کن.</div>
+<p class="foot">Classroom Help · نسخه بازسازی‌شده</p>
 </main>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2.49.1";
-import {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,ADMIN_LOGIN_URL,ADMIN_API_URL} from "./config.js";
-const sb=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY),$=id=>document.getElementById(id);
-let user=null,room=null,name="",isAdmin=false,token="",attendanceId=null,channel=null,erase=false,drawing=false,last=null,strokePoints=[];
-const TURNSTILE_SITE_KEY="0x4AAAAAAG_H--03zEcv-ilk";
-let turnstileReady=null,studentCaptchaWidget=null,adminCaptchaWidget=null,studentCaptchaToken="",adminCaptchaToken="";
-const show=id=>$(id).classList.remove("hidden"),hide=id=>$(id).classList.add("hidden"),say=s=>{$("status").textContent=s};
-function loadTurnstile(){if(window.turnstile)return Promise.resolve(window.turnstile);if(turnstileReady)return turnstileReady;turnstileReady=new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";script.async=true;script.defer=true;script.onload=()=>window.turnstile?resolve(window.turnstile):reject(Error("بارگذاری CAPTCHA ناموفق بود."));script.onerror=()=>reject(Error("ارتباط با سرویس CAPTCHA برقرار نشد."));document.head.append(script)});return turnstileReady}
-async function mountCaptcha(containerId,isAdminWidget){const el=$(containerId);if(!el)return;const current=isAdminWidget?adminCaptchaWidget:studentCaptchaWidget;if(current!==null)return;try{const ts=await loadTurnstile();const id=ts.render(el,{sitekey:TURNSTILE_SITE_KEY,theme:"light",callback:value=>{if(isAdminWidget)adminCaptchaToken=value;else studentCaptchaToken=value;say("تأیید امنیتی انجام شد.")},"expired-callback":()=>{if(isAdminWidget)adminCaptchaToken="";else studentCaptchaToken="";say("تأیید امنیتی منقضی شد؛ دوباره تأیید کن.")},"error-callback":()=>{if(isAdminWidget)adminCaptchaToken="";else studentCaptchaToken="";say("خطا در تأیید امنیتی؛ دوباره تلاش کن.")}});if(isAdminWidget)adminCaptchaWidget=id;else studentCaptchaWidget=id}catch(e){say(e.message)}}
-function requireCaptcha(isAdminWidget){const value=isAdminWidget?adminCaptchaToken:studentCaptchaToken;if(!value)throw Error("ابتدا تأیید امنیتی Cloudflare را کامل کن.");if(isAdminWidget)adminCaptchaToken="";else studentCaptchaToken="";return value}
-function resetCaptcha(isAdminWidget){const id=isAdminWidget?adminCaptchaWidget:studentCaptchaWidget;if(isAdminWidget)adminCaptchaToken="";else studentCaptchaToken="";if(id!==null&&window.turnstile)window.turnstile.reset(id)}
-
+import {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY} from "./config.js";
+const sb=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+let sessionUser=null,adminMode=false,currentRoom=null,memberId=null,attendanceId=null,channel=null,drawActive=false,lastPoint=null,stroke=[];
+const say=t=>{$("status").textContent=t};
+const show=id=>$(id).classList.remove("hidden"),hide=id=>$(id).classList.add("hidden");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function admin(action,extra={}){const r=await fetch(ADMIN_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_token:token,action,...extra})});const j=await r.json();if(!r.ok)throw Error(j.error||"خطای مدیر");return j}
-async function loadRooms(){const select=$("rooms"),previous=select.value;select.disabled=true;select.innerHTML="";const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="در حال دریافت کلاس‌های فعال...";select.append(placeholder);try{const {data,error}=await sb.from("class_rooms").select("id,title").eq("is_active",true).order("created_at",{ascending:true});if(error)throw error;select.innerHTML="";if(data?.length){for(const x of data){const o=document.createElement("option");o.value=x.id;o.textContent=x.title;select.append(o)}if(data.some(x=>x.id===previous))select.value=previous}else{const o=document.createElement("option");o.value="";o.textContent="در حال حاضر کلاس فعالی وجود ندارد";select.append(o)}}catch(e){select.innerHTML="";const o=document.createElement("option");o.value="";o.textContent="دریافت کلاس‌ها ناموفق بود؛ دوباره تلاش کن";select.append(o);throw e}finally{select.disabled=false}}
-async function refreshAdmin(){const d=await admin("dashboard");$("roomList").innerHTML=(d.rooms||[]).map(r=>'<div class="room"><div><b>'+esc(r.title)+'</b><div class="muted">'+(r.is_active?"فعال":"غیرفعال")+'</div></div><div class="row"><button data-toggle="'+r.id+'" data-active="'+(!r.is_active)+'" class="secondary">'+(r.is_active?"غیرفعال‌کردن":"فعال‌کردن")+'</button><button data-enter="'+r.id+'">ورود</button><button data-delete="'+r.id+'" class="danger">حذف</button></div></div>').join("")||"کلاسی ساخته نشده است.";
-$("attendance").innerHTML=(d.attendance||[]).map(x=>'<div class="person">'+esc(x.display_name||"دانش‌آموز")+'</div>').join("")||"کسی حاضر نیست.";
-$("latest").innerHTML=(d.messages||[]).slice(0,20).map(m=>'<div class="message"><b>'+esc(m.display_name)+'</b>: '+esc(m.body)+' <button data-del="'+m.id+'" class="danger">حذف</button></div>').join("")||"پیامی ثبت نشده است."}
-$("login").onclick=async()=>{let captchaToken="";try{captchaToken=requireCaptcha(true);const r=await fetch(ADMIN_LOGIN_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({admin_id:$("adminId").value.trim(),admin_code:$("adminCode").value.trim(),captcha_token:captchaToken})});const d=await r.json();if(!r.ok)throw Error(d.error||"ورود ناموفق");token=d.session_token;sessionStorage.setItem("classroom_admin_session",token);name="مدیر کلاس";isAdmin=true;hide("home");show("admin");await refreshAdmin();say("ورود مدیر موفق بود.")}catch(e){resetCaptcha(true);say(e.message)}};
-$("refresh").onclick=()=>refreshAdmin().catch(e=>say(e.message));
-$("create").onclick=async()=>{try{await admin("create_room",{title:$("roomTitle").value,description:$("roomDesc").value});$("roomTitle").value="";$("roomDesc").value="";await refreshAdmin();say("کلاس ساخته شد.")}catch(e){say(e.message)}};
-$("roomList").onclick=async e=>{const t=e.target;try{if(t.dataset.toggle){await admin("set_room_active",{room_id:t.dataset.toggle,is_active:t.dataset.active==="true"});await refreshAdmin()}else if(t.dataset.delete){if(confirm("کلاس حذف شود؟")){await admin("delete_room",{room_id:t.dataset.delete});await refreshAdmin()}}else if(t.dataset.enter){const d=await admin("dashboard"),r=d.rooms.find(x=>x.id===t.dataset.enter);if(r){if(!r.is_active){await admin("set_room_active",{room_id:r.id,is_active:true});await refreshAdmin()}await joinRoom(r,true)}}}catch(x){say(x.message)}};
-$("latest").onclick=async e=>{if(e.target.dataset.del){try{await admin("delete_message",{message_id:e.target.dataset.del});await refreshAdmin()}catch(x){say(x.message)}}};
-$("logout").onclick=async()=>{try{await admin("logout")}catch{}sessionStorage.removeItem("classroom_admin_session");token="";hide("admin");show("home");say("از پنل خارج شدی.")};
-$("rooms").addEventListener("focus",()=>loadRooms().catch(e=>say("خطا در دریافت کلاس‌ها: "+e.message)));$("rooms").addEventListener("pointerdown",()=>loadRooms().catch(e=>say("خطا در دریافت کلاس‌ها: "+e.message)));$("join").onclick=async()=>{try{await loadRooms();const n=$("studentName").value.trim(),id=$("rooms").value;if(n.length<2||n.length>80||!id)throw Error("نام و کلاس را انتخاب کن.");name=n;const q=await sb.from("class_rooms").select("*").eq("id",id).eq("is_active",true).single();if(q.error)throw q.error;await joinRoom(q.data,false)}catch(e){say(e.message)}};
-async function joinRoom(r,adminMode){room=r;isAdmin=adminMode;const current=await sb.auth.getSession();if(current.error)throw current.error;if(current.data.session?.user){user=current.data.session.user}else{const captchaToken=requireCaptcha(adminMode);const a=await sb.auth.signInAnonymously({options:{captchaToken}});if(a.error){resetCaptcha(adminMode);const msg=(a.error.message||"").toLowerCase();if(msg.includes("anonymous")||msg.includes("provider")||msg.includes("disabled"))throw Error("ورود به کلاس به نشست ناشناس نیاز دارد؛ گزینه Anonymous Sign-ins را در Supabase فعال کن.");throw a.error}resetCaptcha(adminMode);user=a.data.user}if(!user)throw Error("نشست کاربری ساخته نشد؛ دوباره وارد شو.");await sb.from("class_attendance").update({left_at:new Date().toISOString()}).eq("room_id",r.id).eq("user_id",user.id).is("left_at",null);
-const a=await sb.from("class_attendance").insert({room_id:r.id,user_id:user.id,display_name:name}).select("id").single();if(a.error)throw a.error;attendanceId=a.data.id;hide("home");hide("admin");show("class");$("classTitle").textContent=r.title;$("identity").textContent=(adminMode?"مدیر: ":"دانش‌آموز: ")+name;await loadChat();await loadBoard();subscribe();await roster()}
-async function roster(){const q=await sb.from("class_attendance").select("display_name").eq("room_id",room.id).is("left_at",null);$("roster").innerHTML=(q.data||[]).map(x=>'<span class="person">'+esc(x.display_name)+'</span>').join("")}
-async function loadChat(){const q=await sb.from("class_messages").select("*").eq("room_id",room.id).order("created_at").limit(100);$("chat").innerHTML="";(q.data||[]).forEach(addMessage)}
-function addMessage(m){const d=document.createElement("div");d.className="message";const b=document.createElement("b");b.textContent=m.display_name||"کاربر";d.append(b,document.createTextNode(": "+m.body));$("chat").append(d);$("chat").scrollTop=$("chat").scrollHeight}
-$("send").onclick=async()=>{const body=$("message").value.trim();if(!body)return;const q=await sb.from("class_messages").insert({room_id:room.id,user_id:user.id,display_name:name,body});if(q.error)say(q.error.message);else $("message").value=""};
-function subscribe(){channel=sb.channel("room-"+room.id,{config:{broadcast:{self:false}}}).on("postgres_changes",{event:"INSERT",schema:"public",table:"class_messages",filter:"room_id=eq."+room.id},p=>addMessage(p.new)).on("postgres_changes",{event:"*",schema:"public",table:"class_attendance",filter:"room_id=eq."+room.id},p=>{roster();if(p.eventType==="INSERT"&&p.new.user_id!==user.id)ensurePeer(p.new.user_id)}).on("postgres_changes",{event:"INSERT",schema:"public",table:"whiteboard_events",filter:"room_id=eq."+room.id},p=>draw(p.new)).on("broadcast",{event:"clear"},clearBoard).on("broadcast",{event:"rtc-signal"},p=>handleSignal(p.payload)).subscribe(async status=>{if(status==="SUBSCRIBED"){const q=await sb.from("class_attendance").select("user_id").eq("room_id",room.id).is("left_at",null);for(const x of q.data||[])if(x.user_id!==user.id)await ensurePeer(x.user_id)}})}
-
-// تماس WebRTC گروهی (Mesh) از طریق کانال Realtime
-const peers=new Map();let micStream=null,screenStream=null;
-function signal(peerId,signal){if(channel)channel.send({type:"broadcast",event:"rtc-signal",payload:{from:user.id,to:peerId,signal}}).catch(()=>{});}
-function mediaTile(id,label,stream,muted=false){let tile=document.getElementById("media-"+id);if(!tile){tile=document.createElement("div");tile.className="media-tile";tile.id="media-"+id;const title=document.createElement("small");title.textContent=label;const video=document.createElement("video");video.autoplay=true;video.playsInline=true;video.muted=muted;tile.append(title,video);$("mediaGrid").append(tile)}const video=tile.querySelector("video");if(video.srcObject!==stream)video.srcObject=stream;return tile}
-function addLocalPreview(){if(micStream||screenStream){const tracks=[...(micStream?.getTracks()||[]),...(screenStream?.getTracks()||[])];const stream=new MediaStream(tracks);mediaTile("local","پخش شما",stream,true)}else document.getElementById("media-local")?.remove()}
-async function ensurePeer(peerId){
- if(!peerId||peerId===user.id||peers.has(peerId))return peers.get(peerId);
- const pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]});
- const state={pc,polite:user.id.localeCompare(peerId)>0,ignoreOffer:false,makingOffer:false,stream:new MediaStream()};peers.set(peerId,state);
- for(const stream of [micStream,screenStream])if(stream)for(const track of stream.getTracks())pc.addTrack(track,stream);
- pc.ontrack=e=>{if(!state.stream.getTracks().some(t=>t.id===e.track.id))state.stream.addTrack(e.track);mediaTile(peerId,"شرکت‌کننده",state.stream)};
- pc.onicecandidate=e=>{if(e.candidate)signal(peerId,{candidate:e.candidate})};
- pc.onnegotiationneeded=async()=>{try{state.makingOffer=true;await pc.setLocalDescription();signal(peerId,{description:pc.localDescription})}catch(e){$("mediaStatus").textContent="خطا در برقراری تماس: "+e.message}finally{state.makingOffer=false}};
- pc.onconnectionstatechange=()=>{if(["failed","closed"].includes(pc.connectionState)){pc.close();peers.delete(peerId);document.getElementById("media-"+peerId)?.remove()}};
- return state;
-}
-async function handleSignal(p){
- if(!p||p.to!==user.id||!p.from)return;
- const state=await ensurePeer(p.from),pc=state.pc,sig=p.signal||{};
- try{
-  if(sig.description){const ready=!state.makingOffer&&(pc.signalingState==="stable"||pc.signalingState==="have-local-offer");const collision=sig.description.type==="offer"&&!ready;state.ignoreOffer=!state.polite&&collision;if(state.ignoreOffer)return;if(collision&&state.polite)await pc.setLocalDescription({type:"rollback"});await pc.setRemoteDescription(sig.description);if(sig.description.type==="offer"){await pc.setLocalDescription();signal(p.from,{description:pc.localDescription})}}
-  else if(sig.candidate){try{await pc.addIceCandidate(sig.candidate)}catch(e){if(!state.ignoreOffer)throw e}}
- }catch(e){$("mediaStatus").textContent="اختلال در اتصال یکی از شرکت‌کنندگان: "+e.message}
-}
-async function addStreamToPeers(stream){for(const [id,state] of peers){for(const track of stream.getTracks())state.pc.addTrack(track,stream)}}
-$("mic").onclick=async()=>{try{
- if(micStream){for(const track of micStream.getTracks())track.stop();for(const state of peers.values())for(const sender of state.pc.getSenders())if(sender.track?.kind==="audio")state.pc.removeTrack(sender);micStream=null;$("mic").textContent="فعال‌کردن میکروفون";$("mediaStatus").textContent="میکروفون خاموش شد."}
- else{micStream=await navigator.mediaDevices.getUserMedia({audio:true});await addStreamToPeers(micStream);$("mic").textContent="خاموش‌کردن میکروفون";$("mediaStatus").textContent="میکروفون فعال است."}
- addLocalPreview();
- }catch(e){micStream=null;$("mediaStatus").textContent="دسترسی به میکروفون ممکن نشد: "+e.message}
-};
-$("screen").onclick=async()=>{try{
- if(!isAdmin||!token)throw Error("اشتراک صفحه فقط برای مدیر واردشده مجاز است.");
- await admin("dashboard");
- if(screenStream){for(const track of screenStream.getTracks())track.stop();screenStream=null;for(const state of peers.values())for(const sender of state.pc.getSenders())if(sender.track?.kind==="video")state.pc.removeTrack(sender);$("screen").textContent="اشتراک صفحه";$("mediaStatus").textContent="اشتراک صفحه متوقف شد."}
- else{screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});await addStreamToPeers(screenStream);const vt=screenStream.getVideoTracks()[0];if(vt)vt.onended=()=>{if(screenStream){for(const t of screenStream.getTracks())t.stop();screenStream=null;for(const state of peers.values())for(const sender of state.pc.getSenders())if(sender.track?.kind==="video")state.pc.removeTrack(sender);$("screen").textContent="اشتراک صفحه";addLocalPreview()}};$("screen").textContent="توقف اشتراک صفحه";$("mediaStatus").textContent="اشتراک صفحه فعال است."}
- addLocalPreview();
- }catch(e){$("mediaStatus").textContent=e.message||"اشتراک صفحه انجام نشد."}
-};
-
+async function hashCode(value){const bytes=new TextEncoder().encode(value.trim().toUpperCase());const digest=await crypto.subtle.digest("SHA-256",bytes);return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function loadPublicRooms(){const q=await sb.from("classrooms").select("id,title,description,is_active").eq("is_active",true).order("created_at",{ascending:false});if(q.error)throw q.error;const sel=$("roomSelect");sel.innerHTML="";if(!q.data?.length){sel.innerHTML='<option value="">کلاس فعالی وجود ندارد</option>';return}for(const r of q.data){const o=document.createElement("option");o.value=r.id;o.textContent=r.title;sel.append(o)}}
+async function loadMyRooms(){const q=await sb.from("classrooms").select("id,title,description,is_active,created_at").order("created_at",{ascending:false});if(q.error)throw q.error;const root=$("myRooms");root.innerHTML="";if(!q.data?.length){root.textContent="هنوز کلاسی نساخته‌ای.";return}for(const r of q.data){const d=document.createElement("div");d.className="item";const title=document.createElement("b");title.textContent=r.title;const state=document.createElement("span");state.className="muted";state.textContent=r.is_active?" · فعال":" · غیرفعال";const desc=document.createElement("p");desc.className="muted";desc.textContent=r.description||"";const actions=document.createElement("div");actions.className="row";const toggle=document.createElement("button");toggle.className="secondary";toggle.textContent=r.is_active?"غیرفعال‌کردن":"فعال‌کردن";toggle.onclick=async()=>{const x=await sb.from("classrooms").update({is_active:!r.is_active}).eq("id",r.id);if(x.error)say(x.error.message);else{await loadMyRooms();await loadPublicRooms()}};const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=async()=>{if(!confirm("این کلاس و اطلاعات وابسته آن حذف شود؟"))return;const x=await sb.from("classrooms").delete().eq("id",r.id);if(x.error)say(x.error.message);else{await loadMyRooms();await loadPublicRooms()}};actions.append(toggle,del);d.append(title,state,desc,actions);root.append(d)}}
+$("loginBtn").onclick=async()=>{try{const email=$("adminEmail").value.trim(),password=$("adminPassword").value;if(!email||!password)throw Error("ایمیل و کلمه عبور را وارد کن.");const q=await sb.auth.signInWithPassword({email,password});if(q.error)throw q.error;sessionUser=q.data.user;adminMode=true;hide("home");show("admin");await loadMyRooms();say("ورود مدیر انجام شد.")}catch(e){say("ورود ناموفق: "+e.message)}};
+$("logoutBtn").onclick=async()=>{await sb.auth.signOut();sessionUser=null;adminMode=false;hide("admin");show("home");say("از پنل خارج شدی.")};
+$("createBtn").onclick=async()=>{try{const title=$("classTitle").value.trim(),description=$("classDesc").value.trim();if(title.length<2)throw Error("عنوان کلاس را وارد کن.");const code=crypto.randomUUID().replace(/-/g,"").slice(0,10).toUpperCase();const digest=await hashCode(code);const q=await sb.from("classrooms").insert({owner_id:sessionUser.id,title,description,join_code_hash:digest}).select("id").single();if(q.error)throw q.error;$("newCode").innerHTML='کد ورود این کلاس (آن را به دانش‌آموزان بده):<div class="code">'+code+'</div><span class="muted">این کد فقط اکنون نمایش داده می‌شود. در جای امن نگهش دار.</span>';$("classTitle").value="";$("classDesc").value="";await loadMyRooms();await loadPublicRooms();say("کلاس ساخته شد.")}catch(e){say("ساخت کلاس ناموفق: "+e.message)}};
+$("joinBtn").onclick=async()=>{try{const display_name=$("studentName").value.trim(),classroom_id=$("roomSelect").value,join_code=$("joinCode").value.trim();if(display_name.length<2||!classroom_id||join_code.length<6)throw Error("نام، کلاس و کد ورود را کامل وارد کن.");let auth=await sb.auth.getSession();if(!auth.data.session){const anon=await sb.auth.signInAnonymously();if(anon.error)throw Error("ورود دانش‌آموز فعال نیست. مدیر باید Anonymous Sign-ins را در تنظیمات Auth فعال کند. "+anon.error.message)}sessionUser=(await sb.auth.getUser()).data.user;const result=await sb.functions.invoke("classroom-join",{body:{classroom_id,display_name,join_code}});if(result.error)throw result.error;const data=result.data;if(!data?.ok)throw Error(data?.error||"ورود به کلاس انجام نشد.");memberId=data.member_id;attendanceId=data.attendance_id;adminMode=false;currentRoom=data.classroom;hide("home");hide("admin");show("classroom");$("roomTitle").textContent=currentRoom.title;$("who").textContent="دانش‌آموز: "+display_name;await loadRoster();await loadChat();await loadBoard();subscribe();say("با موفقیت وارد کلاس شدی.")}catch(e){say("ورود به کلاس ناموفق: "+e.message)}};
+async function loadRoster(){const q=await sb.from("class_members").select("display_name").eq("classroom_id",currentRoom.id).order("joined_at");if(q.error){say(q.error.message);return}$("roster").innerHTML=(q.data||[]).map(x=>'<span class="person">'+esc(x.display_name)+'</span>').join("")||"هنوز کسی وارد نشده است."}
+function addMessage(m){const el=document.createElement("div");el.className="msg";const b=document.createElement("b");b.textContent=m.display_name+": ";el.append(b,document.createTextNode(m.body));$("chat").append(el);$("chat").scrollTop=$("chat").scrollHeight}
+async function loadChat(){const q=await sb.from("chat_messages").select("id,body,created_at,member_id").eq("classroom_id",currentRoom.id).order("created_at").limit(100);if(q.error)throw q.error;$("chat").innerHTML="";for(const m of q.data||[]){const person=await sb.from("class_members").select("display_name").eq("id",m.member_id).maybeSingle();addMessage({...m,display_name:person.data?.display_name||"دانش‌آموز"})}}
+$("sendBtn").onclick=async()=>{try{const body=$("message").value.trim();if(!body)return;const q=await sb.from("chat_messages").insert({classroom_id:currentRoom.id,member_id:memberId,body});if(q.error)throw q.error;$("message").value=""}catch(e){say("ارسال پیام ناموفق: "+e.message)}};
+function subscribe(){channel=sb.channel("classroom-"+currentRoom.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_messages",filter:"classroom_id=eq."+currentRoom.id},async p=>{const x=await sb.from("class_members").select("display_name").eq("id",p.new.member_id).maybeSingle();addMessage({...p.new,display_name:x.data?.display_name||"دانش‌آموز"})}).on("postgres_changes",{event:"*",schema:"public",table:"class_members",filter:"classroom_id=eq."+currentRoom.id},()=>loadRoster()).on("postgres_changes",{event:"INSERT",schema:"public",table:"whiteboard_events",filter:"classroom_id=eq."+currentRoom.id},p=>drawEvent(p.new)).subscribe()}
 const canvas=$("board"),ctx=canvas.getContext("2d");function clearBoard(){ctx.clearRect(0,0,canvas.width,canvas.height)}
-function draw(e){if(e.event_type==="clear"){clearBoard();return}const pts=e.payload?.points;if(!Array.isArray(pts))return;ctx.strokeStyle=e.payload.erase?"white":"#172033";ctx.lineWidth=4;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x*1200,p.y*600):ctx.moveTo(p.x*1200,p.y*600));ctx.stroke()}
-async function loadBoard(){clearBoard();const q=await sb.from("whiteboard_events").select("*").eq("room_id",room.id).order("created_at").limit(300);(q.data||[]).forEach(draw)}
-function boardPoint(e){const r=canvas.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}
-canvas.onpointerdown=e=>{drawing=true;last=e;strokePoints=[boardPoint(e)];canvas.setPointerCapture(e.pointerId)};
-canvas.onpointermove=e=>{if(!drawing)return;const a=boardPoint(last),b=boardPoint(e);strokePoints.push(b);ctx.strokeStyle="#172033";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(a.x*1200,a.y*600);ctx.lineTo(b.x*1200,b.y*600);ctx.stroke();last=e};
-async function finishStroke(e){if(!drawing)return;const p=boardPoint(e),prev=strokePoints[strokePoints.length-1];if(!prev||Math.abs(prev.x-p.x)+Math.abs(prev.y-p.y)>0.001)strokePoints.push(p);drawing=false;const points=strokePoints;strokePoints=[];if(points.length<2)return;const q=await sb.from("whiteboard_events").insert({room_id:room.id,user_id:user.id,event_type:"stroke",payload:{points}});if(q.error)say(q.error.message)}
-canvas.onpointerup=finishStroke;canvas.onpointercancel=finishStroke;
-$("clear").onclick=async()=>{if(!isAdmin)return say("فقط مدیر می‌تواند تخته را پاک کند.");try{await admin("clear_whiteboard",{room_id:room.id});clearBoard();await channel.send({type:"broadcast",event:"clear",payload:{}})}catch(e){say(e.message)}};
-$("leave").onclick=async()=>{if(attendanceId)await sb.from("class_attendance").update({left_at:new Date().toISOString()}).eq("id",attendanceId);if(channel)await sb.removeChannel(channel);for(const state of peers.values())state.pc.close();peers.clear();for(const stream of [micStream,screenStream])if(stream)for(const track of stream.getTracks())track.stop();micStream=null;screenStream=null;$("mediaGrid").innerHTML="";$("mic").textContent="فعال‌کردن میکروفون";$("screen").textContent="اشتراک صفحه (فقط مدیر)";room=null;hide("class");if(isAdmin){show("admin");await refreshAdmin()}else{show("home");await loadRooms()}};
-await loadRooms().catch(e=>say("خطا در دریافت کلاس‌ها: "+e.message));mountCaptcha("studentCaptcha",false);mountCaptcha("adminCaptcha",true);
-const saved=sessionStorage.getItem("classroom_admin_session");if(saved){token=saved;isAdmin=true;try{await admin("dashboard");hide("home");show("admin");await refreshAdmin()}catch{sessionStorage.removeItem("classroom_admin_session");token=""}}
+function drawEvent(e){if(e.event_type==="clear"){clearBoard();return}const pts=e.payload?.points;if(!Array.isArray(pts))return;ctx.strokeStyle="#172033";ctx.lineWidth=4;ctx.lineCap="round";ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x*1200,p.y*600):ctx.moveTo(p.x*1200,p.y*600));ctx.stroke()}
+async function loadBoard(){clearBoard();const q=await sb.from("whiteboard_events").select("*").eq("classroom_id",currentRoom.id).order("created_at").limit(300);if(q.error)throw q.error;(q.data||[]).forEach(drawEvent)}
+function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
+canvas.onpointerdown=e=>{drawActive=true;lastPoint=point(e);stroke=[lastPoint];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!drawActive)return;const p=point(e);ctx.strokeStyle="#172033";ctx.lineWidth=4;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(lastPoint.x*1200,lastPoint.y*600);ctx.lineTo(p.x*1200,p.y*600);ctx.stroke();stroke.push(p);lastPoint=p};
+async function finishDraw(e){if(!drawActive)return;drawActive=false;const p=point(e);stroke.push(p);if(stroke.length>1){const q=await sb.from("whiteboard_events").insert({classroom_id:currentRoom.id,member_id:memberId,event_type:"stroke",payload:{points:stroke}});if(q.error)say(q.error.message)}stroke=[]}
+canvas.onpointerup=finishDraw;canvas.onpointercancel=finishDraw;
+$("clearBtn").onclick=async()=>{try{const q=await sb.from("whiteboard_events").insert({classroom_id:currentRoom.id,member_id:memberId,event_type:"clear",payload:{}});if(q.error)throw q.error;clearBoard()}catch(e){say("پاک‌کردن تخته ناموفق: "+e.message)}};
+$("leaveBtn").onclick=async()=>{try{if(attendanceId)await sb.from("class_attendance").update({left_at:new Date().toISOString(),attendance_state:"left"}).eq("id",attendanceId);if(channel)await sb.removeChannel(channel);await sb.auth.signOut();sessionUser=null;currentRoom=null;memberId=null;attendanceId=null;show("home");hide("classroom");await loadPublicRooms();say("از کلاس خارج شدی.")}catch(e){say(e.message)}};
+await loadPublicRooms().catch(e=>say("خطا در دریافت کلاس‌ها: "+e.message));
 </script></body></html>
